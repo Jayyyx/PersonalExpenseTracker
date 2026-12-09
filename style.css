@@ -1,0 +1,482 @@
+
+/* =================================
+   1. GLOBAL STYLES
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f4f8;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+}
+
+/* =================================
+   2. HEADER & NAVIGATION
+================================= */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.logo h2 {
+    color: #16a34a;
+    font-size: 24px;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: #64748b;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #2563eb;
+}
+
+/* =================================
+   3. MAIN DASHBOARD
+================================= */
+
+main {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 25px;
+}
+
+/* =================================
+   4. WELCOME SECTION
+================================= */
+
+.welcome-section {
+    margin-bottom: 35px;
+}
+
+.welcome-section h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+    color: #0f172a;
+}
+
+.welcome-section p {
+    color: #64748b;
+    font-size: 15px;
+}
+
+/* =================================
+   5. SUMMARY CARDS
+================================= */
+
+.summary-section {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.summary-card {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.summary-card h3 {
+    color: #64748b;
+    font-size: 14px;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.summary-card p {
+    font-size: 26px;
+    font-weight: bold;
+    color: #0f172a;
+}
+
+/* =================================
+   6. TRANSACTIONS SECTION
+================================= */
+
+.transactions-section {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.section-header h2 {
+    font-size: 20px;
+    color: #0f172a;
+}
+
+#add-transaction-btn {
+    background-color: #16a34a;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+
+#add-transaction-btn:hover {
+    background-color: #15803d;
+}
+
+#transaction-list {
+    color: #94a3b8;
+    padding: 20px 0;
+}
+
+/* =================================
+   7. RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .summary-section {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-section h1 {
+        font-size: 24px;
+    }
+
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+}
+
+/* TRANSACTION FORM */
+
+#transaction-form {
+    display: none;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding: 25px 0;
+    border-bottom: 1px solid #e5e7eb;
+    margin-bottom: 20px;
+}
+
+#transaction-form.show {
+    display: grid;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #16a34a;
+}
+
+#transaction-form button {
+    background: #16a34a;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    grid-column: span 2;
+}
+
+#transaction-form button:hover {
+    background: #15803d;
+}
+
+/* TRANSACTION ITEMS */
+
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.transaction-details h4 {
+    margin-bottom: 5px;
+}
+
+.transaction-details small {
+    color: #64748b;
+}
+
+.transaction-amount {
+    font-weight: bold;
+}
+
+.income-amount {
+    color: #16a34a;
+}
+
+.expense-amount {
+    color: #dc2626;
+}
+
+.delete-btn {
+    background: #fee2e2;
+    color: #dc2626;
+    padding: 7px 10px;
+    border-radius: 6px;
+}
+
+@media (max-width: 768px) {
+    #transaction-form {
+        grid-template-columns: 1fr;
+    }
+
+    #transaction-form button {
+        grid-column: span 1;
+    }
+}
+.filter-container {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.filter-container input,
+.filter-container select {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.filter-container input {
+    flex: 1;
+}
+
+.transaction-date {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+@media (max-width: 768px) {
+    .filter-container {
+        flex-direction: column;
+    }
+}.filter-container {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.filter-container input,
+.filter-container select {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.filter-container input {
+    flex: 1;
+}
+
+.transaction-date {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+@media (max-width: 768px) {
+    .filter-container {
+        flex-direction: column;
+    }
+}
+nav a.active {
+    color: #16a34a;
+    font-weight: bold;
+}
+.reports-section {
+    margin-top: 35px;
+}
+
+.charts-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.chart-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    min-width: 0;
+}
+
+.chart-card h3 {
+    margin-bottom: 20px;
+}
+
+.chart-wrapper {
+    position: relative;
+    height: 300px;
+}
+
+@media (max-width: 768px) {
+    .charts-container {
+        grid-template-columns: 1fr;
+    }
+}
+.quick-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin: 35px 0;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.quick-actions p {
+    color: #64748b;
+    margin-top: 5px;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.action-btn {
+    display: inline-block;
+    background: #16a34a;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.secondary-btn {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.view-all {
+    color: #16a34a;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .quick-actions {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .action-btn {
+        text-align: center;
+    }
+}
+.edit-btn {
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 7px 10px;
+    border-radius: 6px;
+}
+
+.edit-btn:hover {
+    background: #bfdbfe;
+}
+.form-actions {
+    display: flex;
+    gap: 12px;
+    grid-column: span 2;
+}
+
+.form-actions button {
+    flex: 1;
+}
+
+#cancel-edit-btn {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+#cancel-edit-btn:hover {
+    background: #cbd5e1;
+}
+
+@media (max-width: 768px) {
+    .form-actions {
+        grid-column: span 1;
+    }
+}

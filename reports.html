@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports | ExpenseTracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h2>ExpenseTracker</h2>
+        </div>
+
+        <nav>
+            <a href="index.html">Dashboard</a>
+            <a href="transactions.html">Transactions</a>
+            <a href="reports.html" class="active">Reports</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="welcome-section">
+            <h1>Financial Reports</h1>
+            <p>Understand your income, expenses and spending habits.</p>
+        </section>
+
+        <section class="summary-section">
+            <article class="summary-card">
+                <h3>Total Income</h3>
+                <p id="report-income">GH₵ 0.00</p>
+            </article>
+
+            <article class="summary-card">
+                <h3>Total Expenses</h3>
+                <p id="report-expenses">GH₵ 0.00</p>
+            </article>
+
+            <article class="summary-card">
+                <h3>Net Balance</h3>
+                <p id="report-balance">GH₵ 0.00</p>
+            </article>
+        </section>
+
+        <section class="reports-section">
+
+            <div class="charts-container">
+
+                <div class="chart-card">
+                    <h3>Income vs Expenses</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="income-expense-chart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Expenses by Category</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="category-chart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="reports.js" defer></script>
+
+</body>
+</html>
