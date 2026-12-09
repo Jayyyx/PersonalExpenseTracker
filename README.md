@@ -69,4 +69,16 @@ The reports page uses Chart.js to visualize income, expenses and spending by cat
 
 Transaction records are stored using the browser's Local Storage.
 
-**Note:** Data
+Note: Data is stored locally in the browser and is not synchronized across devices.
+
+🎯 Project Goal
+
+This project is part of my programming comeback journey, aimed at strengthening my frontend development skills through practical application development.
+
+👨‍💻 Author
+
+Jayyyx
+
+GitHub: @Jayyyx
+
+Built with HTML, CSS and JavaScript.
