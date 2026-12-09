@@ -14,6 +14,7 @@ body {
     background-color: #f0f4f8;
     color: #1e293b;
     min-height: 100vh;
+    overflow-x: hidden;
 }
 
 a {
@@ -26,6 +27,13 @@ button {
     border: none;
     font-family: inherit;
 }
+
+input,
+select,
+button {
+    font-size: inherit;
+}
+
 
 /* =================================
    2. HEADER & NAVIGATION
@@ -47,6 +55,7 @@ header {
 
 nav {
     display: flex;
+    align-items: center;
     gap: 30px;
 }
 
@@ -56,19 +65,27 @@ nav a {
     transition: color 0.3s ease;
 }
 
-nav a:hover {
-    color: #2563eb;
+nav a:hover,
+nav a.active {
+    color: #16a34a;
 }
 
+nav a.active {
+    font-weight: bold;
+}
+
+
 /* =================================
-   3. MAIN DASHBOARD
+   3. MAIN CONTENT
 ================================= */
 
 main {
+    width: 100%;
     max-width: 1200px;
     margin: 40px auto;
     padding: 0 25px;
 }
+
 
 /* =================================
    4. WELCOME SECTION
@@ -87,7 +104,9 @@ main {
 .welcome-section p {
     color: #64748b;
     font-size: 15px;
+    line-height: 1.6;
 }
+
 
 /* =================================
    5. SUMMARY CARDS
@@ -95,7 +114,7 @@ main {
 
 .summary-section {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
     margin-bottom: 40px;
 }
@@ -105,6 +124,7 @@ main {
     padding: 25px;
     border-radius: 16px;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    min-width: 0;
 }
 
 .summary-card h3 {
@@ -118,7 +138,9 @@ main {
     font-size: 26px;
     font-weight: bold;
     color: #0f172a;
+    overflow-wrap: anywhere;
 }
+
 
 /* =================================
    6. TRANSACTIONS SECTION
@@ -135,6 +157,7 @@ main {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 15px;
     margin-bottom: 25px;
 }
 
@@ -161,43 +184,14 @@ main {
     padding: 20px 0;
 }
 
+
 /* =================================
-   7. RESPONSIVE DESIGN
+   7. TRANSACTION FORM
 ================================= */
-
-@media (max-width: 768px) {
-
-    header {
-        flex-direction: column;
-        gap: 20px;
-    }
-
-    nav {
-        gap: 15px;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .summary-section {
-        grid-template-columns: 1fr;
-    }
-
-    .welcome-section h1 {
-        font-size: 24px;
-    }
-
-    .section-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 15px;
-    }
-}
-
-/* TRANSACTION FORM */
 
 #transaction-form {
     display: none;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
     padding: 25px 0;
     border-bottom: 1px solid #e5e7eb;
@@ -212,6 +206,7 @@ main {
     display: flex;
     flex-direction: column;
     gap: 8px;
+    min-width: 0;
 }
 
 .form-group label {
@@ -223,6 +218,7 @@ main {
 .form-group input,
 .form-group select {
     width: 100%;
+    min-width: 0;
     padding: 12px;
     border: 1px solid #cbd5e1;
     border-radius: 8px;
@@ -241,14 +237,35 @@ main {
     padding: 12px;
     border-radius: 8px;
     font-size: 14px;
-    grid-column: span 2;
 }
 
 #transaction-form button:hover {
     background: #15803d;
 }
 
-/* TRANSACTION ITEMS */
+.form-actions {
+    display: flex;
+    gap: 12px;
+    grid-column: span 2;
+}
+
+.form-actions button {
+    flex: 1;
+}
+
+#cancel-edit-btn {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+#cancel-edit-btn:hover {
+    background: #cbd5e1;
+}
+
+
+/* =================================
+   8. TRANSACTION ITEMS
+================================= */
 
 .transaction-item {
     display: flex;
@@ -259,16 +276,26 @@ main {
     border-bottom: 1px solid #e5e7eb;
 }
 
+.transaction-details {
+    flex: 1;
+    min-width: 0;
+}
+
 .transaction-details h4 {
     margin-bottom: 5px;
+    color: #0f172a;
+    overflow-wrap: anywhere;
 }
 
 .transaction-details small {
+    display: block;
     color: #64748b;
+    margin-top: 4px;
 }
 
 .transaction-amount {
     font-weight: bold;
+    white-space: nowrap;
 }
 
 .income-amount {
@@ -279,26 +306,46 @@ main {
     color: #dc2626;
 }
 
+.edit-btn,
+.delete-btn {
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.edit-btn {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.edit-btn:hover {
+    background: #bfdbfe;
+}
+
 .delete-btn {
     background: #fee2e2;
     color: #dc2626;
-    padding: 7px 10px;
-    border-radius: 6px;
 }
 
-@media (max-width: 768px) {
-    #transaction-form {
-        grid-template-columns: 1fr;
-    }
-
-    #transaction-form button {
-        grid-column: span 1;
-    }
+.delete-btn:hover {
+    background: #fecaca;
 }
+
+.transaction-date {
+    font-size: 12px;
+}
+
+
+/* =================================
+   9. SEARCH, FILTER & SORT
+================================= */
+
 .filter-container {
     display: flex;
     gap: 15px;
     margin-bottom: 20px;
+    width: 100%;
 }
 
 .filter-container input,
@@ -307,57 +354,18 @@ main {
     border: 1px solid #cbd5e1;
     border-radius: 8px;
     font-size: 14px;
+    min-width: 0;
 }
 
 .filter-container input {
     flex: 1;
 }
 
-.transaction-date {
-    display: block;
-    color: #64748b;
-    font-size: 12px;
-    margin-top: 5px;
-}
 
-@media (max-width: 768px) {
-    .filter-container {
-        flex-direction: column;
-    }
-}.filter-container {
-    display: flex;
-    gap: 15px;
-    margin-bottom: 20px;
-}
+/* =================================
+   10. REPORTS & CHARTS
+================================= */
 
-.filter-container input,
-.filter-container select {
-    padding: 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    font-size: 14px;
-}
-
-.filter-container input {
-    flex: 1;
-}
-
-.transaction-date {
-    display: block;
-    color: #64748b;
-    font-size: 12px;
-    margin-top: 5px;
-}
-
-@media (max-width: 768px) {
-    .filter-container {
-        flex-direction: column;
-    }
-}
-nav a.active {
-    color: #16a34a;
-    font-weight: bold;
-}
 .reports-section {
     margin-top: 35px;
 }
@@ -383,13 +391,14 @@ nav a.active {
 .chart-wrapper {
     position: relative;
     height: 300px;
+    width: 100%;
 }
 
-@media (max-width: 768px) {
-    .charts-container {
-        grid-template-columns: 1fr;
-    }
-}
+
+/* =================================
+   11. QUICK ACTIONS
+================================= */
+
 .quick-actions {
     display: flex;
     justify-content: space-between;
@@ -419,6 +428,7 @@ nav a.active {
     padding: 12px 18px;
     border-radius: 8px;
     font-size: 14px;
+    text-align: center;
 }
 
 .secondary-btn {
@@ -431,7 +441,64 @@ nav a.active {
     font-weight: 600;
 }
 
+
+/* =================================
+   12. TABLET RESPONSIVENESS
+================================= */
+
 @media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    nav {
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    main {
+        margin: 30px auto;
+        padding: 0 18px;
+    }
+
+    .summary-section {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-section h1 {
+        font-size: 24px;
+    }
+
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #transaction-form {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        grid-column: span 1;
+    }
+
+    .filter-container {
+        flex-direction: column;
+    }
+
+    .filter-container input,
+    .filter-container select {
+        width: 100%;
+    }
+
+    .charts-container {
+        grid-template-columns: 1fr;
+    }
+
     .quick-actions {
         flex-direction: column;
         align-items: flex-start;
@@ -443,19 +510,360 @@ nav a.active {
     }
 
     .action-btn {
-        text-align: center;
+        width: 100%;
     }
 }
-.edit-btn {
-    background: #dbeafe;
-    color: #1d4ed8;
-    padding: 7px 10px;
-    border-radius: 6px;
+
+
+/* =================================
+   13. MOBILE PHONE RESPONSIVENESS
+================================= */
+
+@media (max-width: 480px) {
+
+    header {
+        padding: 18px 15px;
+    }
+
+    .logo h2 {
+        font-size: 21px;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    main {
+        padding: 0 12px;
+        margin: 22px auto;
+    }
+
+    .welcome-section {
+        margin-bottom: 25px;
+    }
+
+    .welcome-section h1 {
+        font-size: 22px;
+    }
+
+    .welcome-section p {
+        font-size: 14px;
+    }
+
+    .summary-section {
+        gap: 12px;
+        margin-bottom: 25px;
+    }
+
+    .summary-card {
+        padding: 20px;
+    }
+
+    .summary-card p {
+        font-size: 23px;
+    }
+
+    .transactions-section {
+        padding: 16px;
+    }
+
+    .section-header h2 {
+        font-size: 18px;
+    }
+
+    #add-transaction-btn {
+        width: 100%;
+    }
+
+    .transaction-item {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .transaction-details {
+        flex-basis: 100%;
+    }
+
+    .transaction-amount {
+        margin-right: auto;
+        font-size: 14px;
+    }
+
+    .edit-btn,
+    .delete-btn {
+        padding: 9px 12px;
+    }
+
+    .form-actions {
+        gap: 8px;
+    }
+
+    .form-actions button {
+        font-size: 13px;
+    }
+
+    .chart-card {
+        padding: 16px;
+    }
+
+    .chart-wrapper {
+        height: 250px;
+    }
+
+    .quick-actions {
+        padding: 18px;
+    }
+
 }
 
-.edit-btn:hover {
-    background: #bfdbfe;
+/* =================================
+   1. GLOBAL STYLES
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f4f8;
+    color: #1e293b;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+}
+
+input,
+select,
+button {
+    font-size: inherit;
+}
+
+
+/* =================================
+   2. HEADER & NAVIGATION
+================================= */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.logo h2 {
+    color: #16a34a;
+    font-size: 24px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+nav a {
+    color: #64748b;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+nav a:hover,
+nav a.active {
+    color: #16a34a;
+}
+
+nav a.active {
+    font-weight: bold;
+}
+
+
+/* =================================
+   3. MAIN CONTENT
+================================= */
+
+main {
+    width: 100%;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 25px;
+}
+
+
+/* =================================
+   4. WELCOME SECTION
+================================= */
+
+.welcome-section {
+    margin-bottom: 35px;
+}
+
+.welcome-section h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+    color: #0f172a;
+}
+
+.welcome-section p {
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+
+/* =================================
+   5. SUMMARY CARDS
+================================= */
+
+.summary-section {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.summary-card {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    min-width: 0;
+}
+
+.summary-card h3 {
+    color: #64748b;
+    font-size: 14px;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.summary-card p {
+    font-size: 26px;
+    font-weight: bold;
+    color: #0f172a;
+    overflow-wrap: anywhere;
+}
+
+
+/* =================================
+   6. TRANSACTIONS SECTION
+================================= */
+
+.transactions-section {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.section-header h2 {
+    font-size: 20px;
+    color: #0f172a;
+}
+
+#add-transaction-btn {
+    background-color: #16a34a;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+
+#add-transaction-btn:hover {
+    background-color: #15803d;
+}
+
+#transaction-list {
+    color: #94a3b8;
+    padding: 20px 0;
+}
+
+
+/* =================================
+   7. TRANSACTION FORM
+================================= */
+
+#transaction-form {
+    display: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding: 25px 0;
+    border-bottom: 1px solid #e5e7eb;
+    margin-bottom: 20px;
+}
+
+#transaction-form.show {
+    display: grid;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #16a34a;
+}
+
+#transaction-form button {
+    background: #16a34a;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+#transaction-form button:hover {
+    background: #15803d;
+}
+
 .form-actions {
     display: flex;
     gap: 12px;
@@ -475,8 +883,360 @@ nav a.active {
     background: #cbd5e1;
 }
 
+
+/* =================================
+   8. TRANSACTION ITEMS
+================================= */
+
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.transaction-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.transaction-details h4 {
+    margin-bottom: 5px;
+    color: #0f172a;
+    overflow-wrap: anywhere;
+}
+
+.transaction-details small {
+    display: block;
+    color: #64748b;
+    margin-top: 4px;
+}
+
+.transaction-amount {
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.income-amount {
+    color: #16a34a;
+}
+
+.expense-amount {
+    color: #dc2626;
+}
+
+.edit-btn,
+.delete-btn {
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.edit-btn {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.edit-btn:hover {
+    background: #bfdbfe;
+}
+
+.delete-btn {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.delete-btn:hover {
+    background: #fecaca;
+}
+
+.transaction-date {
+    font-size: 12px;
+}
+
+
+/* =================================
+   9. SEARCH, FILTER & SORT
+================================= */
+
+.filter-container {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.filter-container input,
+.filter-container select {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    min-width: 0;
+}
+
+.filter-container input {
+    flex: 1;
+}
+
+
+/* =================================
+   10. REPORTS & CHARTS
+================================= */
+
+.reports-section {
+    margin-top: 35px;
+}
+
+.charts-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.chart-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    min-width: 0;
+}
+
+.chart-card h3 {
+    margin-bottom: 20px;
+}
+
+.chart-wrapper {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
+
+
+/* =================================
+   11. QUICK ACTIONS
+================================= */
+
+.quick-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin: 35px 0;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.quick-actions p {
+    color: #64748b;
+    margin-top: 5px;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.action-btn {
+    display: inline-block;
+    background: #16a34a;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.secondary-btn {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.view-all {
+    color: #16a34a;
+    font-weight: 600;
+}
+
+
+/* =================================
+   12. TABLET RESPONSIVENESS
+================================= */
+
 @media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    nav {
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    main {
+        margin: 30px auto;
+        padding: 0 18px;
+    }
+
+    .summary-section {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-section h1 {
+        font-size: 24px;
+    }
+
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #transaction-form {
+        grid-template-columns: 1fr;
+    }
+
     .form-actions {
         grid-column: span 1;
     }
+
+    .filter-container {
+        flex-direction: column;
+    }
+
+    .filter-container input,
+    .filter-container select {
+        width: 100%;
+    }
+
+    .charts-container {
+        grid-template-columns: 1fr;
+    }
+
+    .quick-actions {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .action-btn {
+        width: 100%;
+    }
+}
+
+
+/* =================================
+   13. MOBILE PHONE RESPONSIVENESS
+================================= */
+
+@media (max-width: 480px) {
+
+    header {
+        padding: 18px 15px;
+    }
+
+    .logo h2 {
+        font-size: 21px;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    main {
+        padding: 0 12px;
+        margin: 22px auto;
+    }
+
+    .welcome-section {
+        margin-bottom: 25px;
+    }
+
+    .welcome-section h1 {
+        font-size: 22px;
+    }
+
+    .welcome-section p {
+        font-size: 14px;
+    }
+
+    .summary-section {
+        gap: 12px;
+        margin-bottom: 25px;
+    }
+
+    .summary-card {
+        padding: 20px;
+    }
+
+    .summary-card p {
+        font-size: 23px;
+    }
+
+    .transactions-section {
+        padding: 16px;
+    }
+
+    .section-header h2 {
+        font-size: 18px;
+    }
+
+    #add-transaction-btn {
+        width: 100%;
+    }
+
+    .transaction-item {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .transaction-details {
+        flex-basis: 100%;
+    }
+
+    .transaction-amount {
+        margin-right: auto;
+        font-size: 14px;
+    }
+
+    .edit-btn,
+    .delete-btn {
+        padding: 9px 12px;
+    }
+
+    .form-actions {
+        gap: 8px;
+    }
+
+    .form-actions button {
+        font-size: 13px;
+    }
+
+    .chart-card {
+        padding: 16px;
+    }
+
+    .chart-wrapper {
+        height: 250px;
+    }
+
+    .quick-actions {
+        padding: 18px;
+    }
+
 }
