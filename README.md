@@ -48,7 +48,7 @@ To run the project locally:
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/Jayyyx/PersonalExpenseTracker.git
+   git clone https://github.com/YOUR_USERNAME/PersonalExpenseTracker.git
    ```
 
 2. Navigate into the project folder:
@@ -69,16 +69,18 @@ The reports page uses Chart.js to visualize income, expenses and spending by cat
 
 Transaction records are stored using the browser's Local Storage.
 
-Note: Data is stored locally in the browser and is not synchronized across devices.
+**Note:** Data is stored locally in the browser and is not synchronized across devices.
 
-🎯 Project Goal
+## 🎯 Project Goal
 
 This project is part of my programming comeback journey, aimed at strengthening my frontend development skills through practical application development.
 
-👨‍💻 Author
+## 👨‍💻 Author
 
-Jayyyx
+**Jayyyx**
 
-GitHub: @Jayyyx
+GitHub: [@Jayyyx](https://github.com/Jayyyx)
 
-Built with HTML, CSS and JavaScript.
+---
+
+*Built with HTML, CSS and JavaScript.*
